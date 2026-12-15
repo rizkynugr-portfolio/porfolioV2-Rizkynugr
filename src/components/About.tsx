@@ -113,7 +113,7 @@ export default function About() {
               className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-black leading-[1.1] max-w-5xl"
               style={{ fontFamily: "'Outfit', sans-serif" }}
             >
-              Full-stack code, interface design, and 3D environments.
+              Full-stack Software Engineer, and 3D Environments.
             </motion.h2>
           </div>
 
@@ -212,12 +212,12 @@ export default function About() {
         className="-mx-6 md:-mx-12 lg:-mx-24 mt-24 md:mt-36 overflow-hidden border-y border-black/5 bg-black/[0.02]"
       >
         <ScrollBasedVelocity
-          text="UI/UX Design Enthusiast - Frontend Developer - Backend Developer - 3D Model Enthusiast -"
+          text="UI/UX Design - FullStack Software Engineer - AI Enabler - 3D Environments -"
           default_velocity={1.5}
           className="font-display text-center text-4xl font-bold tracking-[-0.02em] text-black drop-shadow-sm md:text-7xl md:leading-[5rem]"
         />
         <ScrollBasedVelocity
-          text="UI/UX Design Enthusiast - Frontend Developer - Backend Developer - 3D Model Enthusiast -"
+          text="UI/UX Design - FullStack Software Engineer - AI Enabler - 3D Environments -"
           default_velocity={-1.5}
           className="font-display text-center text-4xl font-bold tracking-[-0.02em] text-black drop-shadow-sm md:text-7xl md:leading-[5rem]"
         />

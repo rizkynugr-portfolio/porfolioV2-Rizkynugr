@@ -1,186 +1,256 @@
-"use client";
-
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const certificates = [
+interface AwardOrCertificate {
+  id: string;
+  issuer: string;
+  title: string;
+  period: string;
+  badge?: string;
+  summary: string;
+  description: React.ReactNode;
+  tags: string[];
+  highlights: React.ReactNode[];
+  certificateImage?: { src: string; alt: string; caption: string };
+  credentialUrl?: string;
+}
+
+const items: AwardOrCertificate[] = [
   {
-    id: "C1",
-    company: "Meta",
-    role: "React Native",
-    period: "2025",
+    id: "01",
+    issuer: "OLIVIA IX · National Vocational Olympiad",
+    title: "3rd Place Nationally (Bronze Medalist)",
+    period: "Jul 2024",
+    badge: "National Award",
+    summary:
+      "Awarded Bronze Medal in Digital & Creative Technology by Forum Pendidikan Tinggi Vokasi Indonesia (FPTVI) & Universitas Hasanuddin.",
     description: (
       <>
-        Coursework covering component architecture, <strong>state management in React</strong>, and cross-device UI performance.
+        Competed against university vocational teams across Indonesia at the <strong>9th Olimpiade Vokasi Indonesia (OLIVIA IX 2024)</strong> in Makassar, winning 3rd Place in the <strong>Digital and Creative Technology</strong> category (Certificate No. 27801/UN4.1/KP.06.08/2024).
       </>
     ),
-    tags: ["Frontend", "Web Development", "Meta"],
-    tasks: [
-      <>Wrote semantic layouts and interactive UI components with <strong>HTML, CSS, and JavaScript</strong>.</>,
-      <>Built single-page applications in <strong>React.js</strong> using hooks and local state management.</>,
-      <>Audited pages for <strong>keyboard accessibility and load performance</strong>.</>
+    tags: ["National Bronze Medal", "Digital & Creative Tech", "FPTVI", "Universitas Hasanuddin"],
+    highlights: [
+      <>
+        Built and pitched an applied digital technology solution with a 4-member Universitas Sebelas Maret vocational research team.
+      </>,
+      <>
+        Evaluated across technical execution, live defense before national judges, and practical deployment feasibility in Makassar (July 19, 2024).
+      </>,
     ],
-    images: [
-      { title: "Certificate", image: "/img/sertif.webp", alt: "Meta Front-End Certificate" }
-    ]
+    certificateImage: {
+      src: "/img/sertif.webp",
+      alt: "Official OLIVIA IX 2024 Bronze Medal Certificate awarded to Rizky Nugraha Putra",
+      caption: "Official Certificate No. 27801/UN4.1/KP.06.08/2024 · FPTVI & Fakultas Vokasi Universitas Hasanuddin",
+    },
   },
   {
-    id: "C2",
-    company: "Meta",
-    role: "The Full Stack",
-    period: "2023",
+    id: "02",
+    issuer: "Meta (Coursera)",
+    title: "Front-End Developer Specialization",
+    period: "2025",
+    summary:
+      "Component architecture, React hooks and state management, responsive CSS layouts, and web accessibility testing.",
     description: (
       <>
-        Hands-on training in user interviews, low-to-high fidelity wireframing, and <strong>clickable Figma prototypes</strong>.
+        Completed Meta's front-end engineering curriculum covering semantic HTML, modern CSS, JavaScript ES6+, and <strong>React single-page application architecture</strong>.
       </>
     ),
-    tags: ["UI/UX", "Figma", "Research", "Design"],
-    tasks: [
-      <>Ran <strong>user research sessions</strong> to map out task flows before drawing screens.</>,
-      <>Built high-fidelity <strong>wireframes and interactive prototypes</strong> in Figma.</>,
-      <>Tested prototypes with users to spot friction points in navigation and form flows.</>
+    tags: ["React", "JavaScript", "Accessibility", "Frontend"],
+    highlights: [
+      <>Built interactive React applications using hooks, controlled forms, and modular state patterns.</>,
+      <>Audited interfaces for semantic markup, keyboard navigation, and mobile viewport responsiveness.</>,
     ],
-    images: [
-      { title: "Certificate", image: "/img/sertif.webp", alt: "Meta Full Stack Specialization" }
-    ]
-  }
+    credentialUrl: "https://coursera.org/share/4eb3b138e0a325b78ff57153663ec506",
+  },
+  {
+    id: "03",
+    issuer: "Meta (Coursera)",
+    title: "Full-Stack & UI/UX Foundations",
+    period: "2023",
+    summary:
+      "End-to-end web architecture, user flow wireframing, clickable Figma prototypes, and usability validation.",
+    description: (
+      <>
+        Hands-on coursework pairing <strong>full-stack web application structure</strong> with user research, wireframing, and interactive Figma prototyping prior to implementation.
+      </>
+    ),
+    tags: ["Full-Stack", "UI/UX", "Figma", "Usability Testing"],
+    highlights: [
+      <>Mapped user task flows and built high-fidelity clickable prototypes in Figma before writing frontend code.</>,
+      <>Ran structured usability checks to spot navigation and form-input friction early.</>,
+    ],
+    credentialUrl: "https://coursera.org/share/4eb3b138e0a325b78ff57153663ec506",
+  },
 ];
 
 export default function Certificates() {
-  const [expandedCert, setExpandedCert] = useState<number | null>(null);
+  // Keep #1 (OLIVIA IX National Award) expanded by default so it stands out immediately
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(0);
 
   return (
-    <section id="certificates" className="w-full bg-white px-6 md:px-16 py-24 md:py-32">
-      <div className="max-w-[1200px] mx-auto">
-
+    <section id="awards" className="w-full bg-white px-6 md:px-12 lg:px-24 py-24 md:py-32">
+      <span id="certificates" className="block" style={{ marginTop: -80, paddingTop: 80 }} />
+      <div className="max-w-6xl mx-auto">
         {/* Section Header */}
-        <div className="mb-16 md:mb-24 flex flex-col md:flex-row md:items-end justify-between gap-8">
+        <div className="mb-14 md:mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-black/45 mb-4">
-              Professional Growth
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-black/45 mb-4">
+              Recognition & Credentials
             </p>
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter text-black">
-              Certificates & <br className="hidden md:block" /> Awards.
+            <h2
+              className="text-4xl md:text-6xl font-bold tracking-tight text-black leading-[1.06]"
+              style={{ fontFamily: "'Outfit', sans-serif" }}
+            >
+              Awards & <br className="hidden md:block" /> Certifications.
             </h2>
           </div>
-          <p className="text-base md:text-lg text-left text-black/60 max-w-sm">
-            Courses and credentials I've completed outside university labs.
+          <p className="text-base md:text-[17px] text-left text-black/60 max-w-sm">
+            National vocational competition podium finish and verified engineering coursework.
           </p>
         </div>
 
-        {/* Certificates List */}
+        {/* List */}
         <div className="flex flex-col border-t border-black/10">
-          {certificates.map((cert, index) => {
-            const isExpanded = expandedCert === index;
+          {items.map((item, index) => {
+            const isExpanded = expandedIndex === index;
 
             return (
               <div
-                key={cert.id}
+                key={item.id}
                 className="group border-b border-black/10 flex flex-col"
               >
-                {/* Clickable Header */}
                 <button
-                  id={`cert-btn-${cert.id}`}
-                  onClick={() => setExpandedCert(isExpanded ? null : index)}
+                  type="button"
+                  id={`cert-btn-${item.id}`}
+                  onClick={() => setExpandedIndex(isExpanded ? null : index)}
                   aria-expanded={isExpanded}
-                  aria-controls={`cert-panel-${cert.id}`}
-                  className="w-full flex flex-col md:flex-row items-start md:items-center justify-between py-8 md:py-10 text-left cursor-pointer transition-colors hover:bg-black/[0.02]"
+                  aria-controls={`cert-panel-${item.id}`}
+                  className="w-full flex flex-col md:flex-row items-start md:items-center justify-between gap-4 py-7 md:py-9 text-left cursor-pointer transition-colors hover:bg-black/[0.015]"
                 >
-                  <div className="flex items-center gap-6 md:gap-12 w-full md:w-auto">
-                    <span className="text-sm font-medium text-black/30 w-8">
-                      {cert.id}
+                  <div className="flex items-start gap-5 md:gap-10 w-full md:w-auto max-w-2xl">
+                    <span className="text-sm font-medium text-black/35 w-7 pt-1.5 shrink-0">
+                      {item.id}
                     </span>
-                    <h3 className="text-2xl md:text-4xl font-semibold tracking-tight text-black group-hover:translate-x-2 transition-transform duration-300">
-                      {cert.company}
-                    </h3>
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
+                        <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-black">
+                          {item.issuer}
+                        </h3>
+                        {item.badge && (
+                          <span className="px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold uppercase tracking-wider">
+                            {item.badge}
+                          </span>
+                        )}
+                        <span className="px-2.5 py-0.5 rounded-full bg-black/[0.05] text-xs font-semibold text-black/65">
+                          {item.period}
+                        </span>
+                      </div>
+                      <p className="text-sm sm:text-[15px] text-black/60 leading-relaxed">
+                        {item.summary}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="mt-4 md:mt-0 flex flex-col md:flex-row md:items-center gap-2 md:gap-12 ml-14 md:ml-0">
-                    <span className="text-lg md:text-xl font-medium text-black">
-                      {cert.role}
+                  <div className="flex items-center justify-between md:justify-end gap-6 w-full md:w-auto pl-12 md:pl-0 shrink-0">
+                    <span className="text-sm sm:text-base md:text-lg font-semibold text-black">
+                      {item.title}
                     </span>
-                    <motion.div
+                    <motion.span
                       animate={{ rotate: isExpanded ? 45 : 0 }}
-                      className="hidden md:flex w-8 h-8 rounded-full border border-black/20 items-center justify-center text-xl"
+                      aria-hidden="true"
+                      className="flex w-8 h-8 rounded-full border border-black/20 items-center justify-center text-lg shrink-0"
                     >
                       +
-                    </motion.div>
+                    </motion.span>
                   </div>
                 </button>
 
-                {/* Expandable Content */}
                 <AnimatePresence initial={false}>
                   {isExpanded && (
                     <motion.div
-                      id={`cert-panel-${cert.id}`}
+                      id={`cert-panel-${item.id}`}
                       role="region"
-                      aria-labelledby={`cert-btn-${cert.id}`}
+                      aria-labelledby={`cert-btn-${item.id}`}
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="pb-10 pl-14 md:pl-[5.5rem] pr-4 md:pr-0">
-                        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-10">
-
-                          <div className="md:col-span-3">
+                      <div className="pb-10 pl-12 md:pl-[4.25rem] pr-2 md:pr-0">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                          <div className={item.certificateImage ? "lg:col-span-7" : "lg:col-span-12"}>
                             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-2">
-                              Year
+                              Overview
                             </p>
-                            <p className="text-black/80 font-medium">{cert.period}</p>
-                          </div>
+                            <p className="text-base leading-relaxed text-black/75 mb-6">
+                              {item.description}
+                            </p>
 
-                          <div className="md:col-span-6">
-                            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-2">
-                              Certification Overview
-                            </p>
-                            <p className="text-base md:text-lg leading-relaxed text-left text-black/70">
-                              {cert.description}
-                            </p>
-                          </div>
-
-                          <div className="md:col-span-3">
-                            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-3">
-                              Focus Area
-                            </p>
-                            <div className="flex flex-wrap gap-2">
-                              {cert.tags.map((tag, i) => (
+                            <div className="flex flex-wrap gap-2 mb-6">
+                              {item.tags.map((tag) => (
                                 <span
-                                  key={i}
+                                  key={tag}
                                   className="px-3 py-1 text-xs font-medium border border-black/10 rounded-full text-black/70"
                                 >
                                   {tag}
                                 </span>
                               ))}
                             </div>
+
+                            <ul className="space-y-3 mb-7">
+                              {item.highlights.map((hl, i) => (
+                                <li key={i} className="flex items-start gap-3 text-black/75">
+                                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-black/40 shrink-0" />
+                                  <span className="text-[15px] leading-relaxed">{hl}</span>
+                                </li>
+                              ))}
+                            </ul>
+
+                            {item.credentialUrl && (
+                              <a
+                                href={item.credentialUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-black text-white text-sm font-medium hover:bg-black/80 transition-colors"
+                              >
+                                Verify Coursera Credential
+                                <svg
+                                  width="16"
+                                  height="16"
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="2"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  aria-hidden="true"
+                                >
+                                  <path d="M5 12h14" />
+                                  <path d="m12 5 7 7-7 7" />
+                                </svg>
+                              </a>
+                            )}
                           </div>
 
+                          {item.certificateImage && (
+                            <figure className="lg:col-span-5 flex flex-col gap-2.5">
+                              <div className="rounded-2xl overflow-hidden border border-black/10 shadow-md bg-black/[0.02]">
+                                <img
+                                  src={item.certificateImage.src}
+                                  alt={item.certificateImage.alt}
+                                  className="w-full h-auto object-contain"
+                                  loading="lazy"
+                                  decoding="async"
+                                />
+                              </div>
+                              <figcaption className="text-xs text-black/55 leading-snug">
+                                {item.certificateImage.caption}
+                              </figcaption>
+                            </figure>
+                          )}
                         </div>
-
-                        {/* Tasks and Credentials */}
-                        <div className="border-t border-black/5 pt-10">
-                          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-4">
-                            Skills & Competencies
-                          </p>
-                          <ul className="space-y-4 mb-10">
-                            {cert.tasks.map((task, i) => (
-                              <li key={i} className="flex items-start gap-3.5 text-black/75">
-                                <span className="mt-2 w-1.5 h-1.5 rounded-full bg-black/40 flex-shrink-0" />
-                                <span className="leading-relaxed text-[15px] md:text-[1.05rem] text-left tracking-[-0.01em]">{task}</span>
-                              </li>
-                            ))}
-                          </ul>
-
-                          <a
-                            href="https://coursera.org/share/4eb3b138e0a325b78ff57153663ec506"
-                            className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-black text-white text-[15px] font-medium hover:bg-black/80 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
-                          >
-                            Show Credentials
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                          </a>
-                        </div>
-
                       </div>
                     </motion.div>
                   )}

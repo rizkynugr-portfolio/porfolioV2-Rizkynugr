@@ -33,12 +33,6 @@ function ThreadsIcon() {
   );
 }
 
-function FacebookIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
-  );
-}
-
 const SOCIALS = [
   {
     label: "LinkedIn",
@@ -67,13 +61,6 @@ const SOCIALS = [
     icon: <ThreadsIcon />,
     image: "https://images.unsplash.com/photo-1516251193007-45ef944ab0c6?q=80&w=800&auto=format&fit=crop",
     desc: "Short notes on code and design."
-  },
-  {
-    label: "Facebook",
-    href: socialLinks.facebook,
-    icon: <FacebookIcon />,
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop",
-    desc: "Personal profile and local groups."
   },
   {
     label: "Email",

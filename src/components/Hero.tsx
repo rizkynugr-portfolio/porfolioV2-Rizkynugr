@@ -163,7 +163,7 @@ export default function Hero({ onExpanded }: HeroProps) {
         >
           <FlippingWordSwap
             word1="RIZKY"
-            word2="CREATIVE"
+            word2="SOFTWARE"
             duration={400}
             stagger={44}
             className="text-purple-200 font-bold text-[clamp(2.5rem,6vw,6rem)] leading-[0.9] tracking-[-0.06em] text-center uppercase"
@@ -176,7 +176,7 @@ export default function Hero({ onExpanded }: HeroProps) {
         >
           <FlippingWordSwap
             word1="NUGRAHA"
-            word2="DESIGN"
+            word2="ENGINEER"
             duration={400}
             stagger={44}
             className="text-purple-200 font-bold text-[clamp(2.5rem,6vw,6rem)] leading-[0.9] tracking-[-0.06em] text-center uppercase"
